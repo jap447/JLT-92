@@ -16,7 +16,13 @@ def compute_position_in_frame(p, frame):
     """
     # QUESTION 2.2 BEGINS
     # TODO: Implement this part of the controller.
-    raise NotImplementedError
+    x = p[0] - frame[0]
+    y = p[1] - frame[1]
+    position = np.array([x, y])
+    theta = frame[2]
+    R = np.array([[np.cos(theta), np.sin(theta)], [-np.sin(theta), np.cos(theta)]])
+    error = R @ position
+    return error
     # QUESTION 2.2 ENDS
 
 
@@ -78,7 +84,14 @@ class BaseController(object):
             # path's waypoints. 
             # QUESTION 2.1 BEGINS
             # TODO: Implement this part of the controller.
-            raise NotImplementedError
+            distances = np.linalg.norm(pose[:2] - path_xytv[:,:2], axis=1)
+            closest = np.argmin(distances)
+            
+            valid = np.where(distances[closest:]>distance_lookahead)[0]
+
+            if len(valid)>0:
+                return closest + valid[0]
+            
             # QUESTION 2.1 ENDS
             return len(path_xytv) - 1
 

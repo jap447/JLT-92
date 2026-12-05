@@ -62,5 +62,8 @@ class PIDController(BaseController):
         #       and make sure to update the error sum.
 
         # TODO: Implement this part of the controller.
-        raise NotImplementedError
+        self.error_sum = self.error_sum + error[1] / self.frequency
+        alpha = -self.kp * error[1] -self.ki * self.error_sum - self.kd * reference_xytv[3] * np.sin(pose[2] - reference_xytv[2])
+        control = np.array([reference_xytv[3], alpha])
+        return control
         # QUESTION 2.3 ENDS

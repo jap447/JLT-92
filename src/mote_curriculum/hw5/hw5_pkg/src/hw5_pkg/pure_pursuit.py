@@ -62,9 +62,9 @@ class pure_pursuit:
         # Compute the radius of curvature of the circle that passes through the lookahead point
         # and the origin (the robot's position).
         # hint: the lookahead point is in the robot's frame, so the robot is at (0, 0) and facing along the positive x-axis
-
+        
         # TODO: Implement this part of the controller.
-        raise NotImplementedError
+        radius = (lookahead_point[0] ** 2 + lookahead_point[1] ** 2) / (2 * lookahead_point[1])
         # QUESTION 1.1 ENDS
 
         return radius
@@ -115,7 +115,7 @@ class pure_pursuit:
         # Your answer should only be in terms of linear_vel and radius
 
         # TODO: Implement this part of the controller.
-        raise NotImplementedError
+        angular_vel = linear_vel/radius
         # QUESTION 1.2 ENDS
 
         return (linear_vel, angular_vel)
