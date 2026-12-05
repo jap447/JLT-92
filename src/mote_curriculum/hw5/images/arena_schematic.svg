@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1340 430" role="img" aria-labelledby="title description">
+  <title id="title">HW5 arena experiments</title>
+  <desc id="description">Schematic only, with no metric scale. Left: blue left-turn, circle and wave references. Right: a green straight reference through the left obstacle and a red example executed MPC detour.</desc>
+  <defs>
+    <g id="arena" fill="white" stroke="#222" stroke-width="4" stroke-linejoin="round">
+      <path d="M42 82H290L352 15L415 17L470 77H542L598 134L595 247L664 292L592 349L358 354L295 313L210 355L136 316L42 353Z"/>
+      <path d="M160 174L210 145L262 174V232L210 260L160 231Z"/>
+      <path d="M395 177L448 150L498 177V234L448 261L395 234Z"/>
+    </g>
+  </defs>
+  <rect width="1340" height="430" fill="white"/>
+  <g transform="translate(0 35)">
+    <use href="#arena"/>
+    <g fill="none" stroke="#55bdd8" stroke-width="4">
+      <path d="M230 117H145Q78 117 78 173V215"/>
+      <ellipse cx="446" cy="203" rx="92" ry="90"/>
+      <path d="M60 313Q100 260 150 293T235 310T305 288T386 331"/>
+    </g>
+  </g>
+  <g transform="translate(670 35)">
+    <use href="#arena"/>
+    <path d="M100 199H380" stroke="#85ca24" stroke-width="5" fill="none"/>
+    <path d="M100 193H123Q145 194 153 160Q165 118 205 128Q254 126 263 161Q275 203 310 200H380" stroke="#ec3d46" stroke-width="4" fill="none"/>
+  </g>
+  <g font-family="sans-serif" fill="#222" text-anchor="middle">
+    <text x="335" y="24" font-size="21">PID: left turn, circle, wave</text>
+    <text x="1005" y="24" font-size="21">MPC: fixed reference and executed detour</text>
+    <text x="670" y="414" font-size="17">Exercise schematic only. Calibrate path sizes and placement after mapping hw5_arena.</text>
+  </g>
+</svg>

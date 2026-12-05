@@ -1,0 +1,8 @@
+<launch>
+  <test test-name="pure_pursuit" pkg="hw5_pkg" type="pure_pursuit_tests.py" />
+  <test test-name="pure_pursuit_runtime" pkg="hw5_pkg" type="pure_pursuit_runtime.py" />
+  <test test-name="controller" pkg="hw5_pkg" type="controller.py" />
+  <test test-name="pid" pkg="hw5_pkg" type="pid.py" />
+  <test test-name="mpc" pkg="hw5_pkg" type="mpc.py" />
+  <test test-name="runtime" pkg="hw5_pkg" type="runtime.py" />
+</launch>

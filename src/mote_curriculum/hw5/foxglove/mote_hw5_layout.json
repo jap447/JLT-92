@@ -1,0 +1,266 @@
+{
+  "configById": {
+    "Publish!1gwl0li": {
+      "value": "{\n  \"x\": 0.0,\n  \"y\": 0.0,\n  \"z\": 0.0\n}",
+      "topicName": "/hw5_control/set_pid_gains",
+      "datatype": "geometry_msgs/Vector3"
+    },
+    "virtual-joystick.Virtual Joystick!lg3l12": {
+      "publishRate": 5,
+      "maxLinearSpeed": 1,
+      "maxAngularSpeed": 1,
+      "topic": "/diff_drive_controller/cmd_vel",
+      "messageSchema": "geometry_msgs/Twist"
+    },
+    "3D!hw5": {
+      "layers": {
+        "fb0d8dcd-695b-4799-8b1e-45bc953bed01": {
+          "visible": false,
+          "frameLocked": true,
+          "label": "Grid",
+          "instanceId": "fb0d8dcd-695b-4799-8b1e-45bc953bed01",
+          "layerId": "foxglove.Grid",
+          "divisions": 100,
+          "lineWidth": 1,
+          "color": "#248eff2e",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "order": 1,
+          "size": 10
+        }
+      },
+      "cameraState": {
+        "perspective": true,
+        "distance": 4.876749791151879,
+        "phi": 0.00005737460541630463,
+        "thetaOffset": 0,
+        "targetOffset": [
+          -1.2391254118392736,
+          1.3053426330408933,
+          0
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "targetOrientation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "fovy": 45,
+        "near": 0.1,
+        "far": 5000,
+        "logDepth": false
+      },
+      "followMode": "follow-none",
+      "scene": {
+        "labelScaleFactor": 0.1,
+        "meshUpAxis": "z_up",
+        "enableStats": true,
+        "transforms": {
+          "labelSize": 0.2,
+          "enablePreloading": true,
+          "editable": false,
+          "showLabel": true,
+          "axisSize": 0.06
+        },
+        "syncCamera": true,
+        "ignoreColladaUpAxis": false,
+        "backgroundColor": "#141414"
+      },
+      "transforms": {
+        "frame:base_link": {
+          "visible": false
+        },
+        "frame:robot_body": {
+          "visible": false
+        },
+        "frame:wheel": {
+          "visible": true
+        },
+        "frame:wheel_2": {
+          "visible": true
+        },
+        "frame:lidar_frame": {
+          "visible": false
+        },
+        "frame:wheel_left": {
+          "visible": false
+        },
+        "frame:wheel_right": {
+          "visible": false
+        },
+        "frame:lidar_fram": {
+          "visible": false
+        },
+        "frame:lidar": {
+          "visible": false
+        },
+        "frame:odom": {
+          "visible": false
+        },
+        "frame:map": {
+          "visible": false
+        },
+        "frame:base_footprint": {
+          "visible": false
+        }
+      },
+      "topics": {
+        "/robot_description": {
+          "displayMode": "auto",
+          "fallbackColor": "#ffffff",
+          "visible": true
+        },
+        "/scan": {
+          "visible": true,
+          "colorField": "range",
+          "colorMode": "flat",
+          "colorMap": "rainbow",
+          "minValue": 0.1,
+          "maxValue": 8,
+          "pointSize": 2,
+          "pointShape": "circle",
+          "decayTime": 0,
+          "flatColor": "#24ff00ff"
+        },
+        "/move_base_simple/goal": {
+          "visible": true
+        },
+        "/initialpose": {
+          "visible": true
+        },
+        "/map": {
+          "visible": true,
+          "frameLocked": false,
+          "colorMode": "map",
+          "unknownColor": "#8c8c8cff",
+          "minColor": "#ffffffff",
+          "alpha": 0.6
+        },
+        "param:/robot_description": {
+          "visible": true
+        },
+        "/amcl_pose": {
+          "visible": false
+        },
+        "/hw5_control/reference_path": {
+          "visible": true,
+          "color": "#7ed321ff",
+          "lineWidth": 0.025
+        },
+        "/hw5_control/actual_path": {
+          "visible": true,
+          "color": "#ff4040ff",
+          "lineWidth": 0.025
+        },
+        "/hw5_control/planning_map": {
+          "visible": true
+        },
+        "/particlecloud": {
+          "visible": true
+        },
+        "/scan_ground_truth": {
+          "visible": true
+        }
+      },
+      "publish": {
+        "type": "pose_estimate",
+        "poseTopic": "/move_base_simple/goal",
+        "pointTopic": "/clicked_point",
+        "poseEstimateTopic": "/initialpose",
+        "poseEstimateXDeviation": 0.5,
+        "poseEstimateYDeviation": 0.5,
+        "poseEstimateThetaDeviation": 0.26179939
+      },
+      "imageMode": {},
+      "followTf": "map",
+      "synchronize": false
+    },
+    "Plot!hw5error": {
+      "paths": [
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/hw5_control/tracking_error.data",
+          "enabled": true,
+          "color": "#4e98e2"
+        },
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/hw5_control/cross_track_error.data",
+          "enabled": true,
+          "color": "#f5774d"
+        }
+      ],
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "showLegend": true,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": false,
+      "isSynced": true,
+      "xAxisVal": "timestamp",
+      "sidebarDimension": 240,
+      "followingViewWidth": 30
+    },
+    "Plot!hw5velocity": {
+      "paths": [
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/diff_drive_controller/cmd_vel.linear.x",
+          "enabled": true,
+          "color": "#4e98e2"
+        },
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/diff_drive_controller/cmd_vel.angular.z",
+          "enabled": true,
+          "color": "#f5774d"
+        }
+      ],
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "showLegend": true,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": false,
+      "isSynced": true,
+      "xAxisVal": "timestamp",
+      "sidebarDimension": 240,
+      "followingViewWidth": 30
+    }
+  },
+  "globalVariables": {},
+  "userNodes": {},
+  "playbackConfig": {
+    "speed": 1
+  },
+  "layout": {
+    "direction": "row",
+    "first": {
+      "first": "Publish!1gwl0li",
+      "second": "virtual-joystick.Virtual Joystick!lg3l12",
+      "direction": "column"
+    },
+    "second": {
+      "first": "3D!hw5",
+      "second": {
+        "first": "Plot!hw5error",
+        "second": "Plot!hw5velocity",
+        "direction": "row"
+      },
+      "direction": "column",
+      "splitPercentage": 69.56165332007113
+    },
+    "splitPercentage": 19.954441358577473
+  }
+}

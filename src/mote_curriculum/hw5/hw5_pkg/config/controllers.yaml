@@ -1,0 +1,47 @@
+frequency: 20.0
+speed: 0.2
+lookahead: 0.05
+extrapolation_distance: 0.10  # Pure pursuit terminal steering extension in meters; 0 disables
+# Equivalent bicycle length: use the same value for MPC and Twist conversion.
+car_length: 0.25
+# Provisional circumscribed radius including clearance; check against your robot.
+# Map-cell discretization adds a separate allowance during inflation.
+footprint_radius: 0.1225
+
+################### Change These Params ######################
+# suggested 2 for PID and pure pursuit but for MPC suggested max_angular_speed is 3
+max_angular_speed: 2
+# suggested 1.57 for PID but for MPC suggested max steering angle is 0.9
+max_steering_angle: 1.57
+###################$$$$$$$$$$$$$$$$$$$$$######################
+
+localization_timeout: 5.0
+# Fixed map-frame reference for controller:=mpc path:=line: [x, y, yaw radians].
+# Permanent line placement, independent of the robot initial-pose estimate.
+mpc_line_origin: [-2.495699255355038, 0.4164153409894471, 0.8373029289368454]
+# Choose PID gains and MPC K/T before trials.
+# MPC requires integer K >= 2 and T >= 2 before starting.
+pid:
+  kp: 0
+  ki: 0
+  kd: 0
+mpc:
+  K: 0
+  T: 0
+  # Supplied cost weights; keep these values for the assignment.
+  error_w: 1.0
+  collision_w: 10000.0
+# Initial dimensions only: measure/calibrate when hw5_arena is available.
+path_dimensions:
+  # Independent left-turn straight distances in meters.
+  left_turn_before: 0.4
+  left_turn_after: 0.2
+  # # Oval track only: each straight and each semicircle respectively (meters).
+  # track_length: 0.9
+  # track_radius: 0.3
+  wave_length: 1.5  # PID wave extent in meters.
+  line_length: 2.25  # MPC line length in meters.
+  radius: 0.32
+  amplitude: 0.1
+  cycles: 1.5
+  spacing: 0.025

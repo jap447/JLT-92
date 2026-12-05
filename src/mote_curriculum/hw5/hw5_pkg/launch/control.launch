@@ -1,0 +1,39 @@
+<launch>
+  <arg name="controller" default="pure_pursuit" />
+  <arg name="path" default="rrt" />
+  <arg name="localization" default="amcl" doc="amcl or particle_filter" />
+  <arg name="footprint_radius" default="" doc="Optional radius in meters; otherwise use config/controllers.yaml" />
+  <arg name="map_file" default="$(find hw5_pkg)/maps/hw5_arena.yaml" />
+  <arg name="robot_ip" default="$(optenv ROBOT_IP '')" />
+  <arg name="gyro_bias_x" default="0.0" />
+  <arg name="gyro_bias_y" default="0.0" />
+  <arg name="gyro_bias_z" default="0.0" />
+  <arg name="start_robot" default="true" />
+  <arg name="start_localization" default="true" />
+  <arg name="start_foxglove" default="true" />
+  <include if="$(arg start_robot)" file="$(find mote_base)/launch/mote.launch">
+    <arg name="robot_ip" value="$(arg robot_ip)" />
+    <arg name="gyro_bias_x" value="$(arg gyro_bias_x)" />
+    <arg name="gyro_bias_y" value="$(arg gyro_bias_y)" />
+    <arg name="gyro_bias_z" value="$(arg gyro_bias_z)" />
+  </include>
+  <param name="/diff_drive_controller/enable_odom_tf" type="bool" value="true" />
+  <param name="/use_sim_time" type="bool" value="false" />
+  <group if="$(arg start_localization)">
+    <node pkg="map_server" type="map_server" name="map_server" args="&quot;$(arg map_file)&quot;" output="screen" />
+    <include if="$(eval arg('localization') == 'amcl')" file="$(find mote_navigation)/launch/amcl.launch" />
+    <node if="$(eval arg('localization') == 'particle_filter')" pkg="hw5_pkg" type="initial_pose_relay" name="initial_pose_relay" output="screen" />
+    <node if="$(eval arg('localization') == 'particle_filter')" pkg="hw3_pkg" type="pf_node.py" name="particle_filter" output="screen">
+      <remap from="initialpose" to="/hw5_control/particle_filter_initialpose" />
+    </node>
+  </group>
+  <include if="$(arg start_foxglove)" file="$(find mote_viz)/launch/viz.launch" />
+  <!-- Clear obsolete private parameters before loading the current YAML configuration. -->
+  <node pkg="hw5_pkg" type="arena_control" name="hw5_control" output="screen" required="true" clear_params="true">
+    <rosparam command="load" file="$(find hw5_pkg)/config/controllers.yaml" />
+    <param name="controller" value="$(arg controller)" />
+    <param name="path" value="$(arg path)" />
+    <param name="localization" value="$(arg localization)" />
+    <param if="$(eval arg('footprint_radius') != '')" name="footprint_radius" type="double" value="$(arg footprint_radius)" />
+  </node>
+</launch>

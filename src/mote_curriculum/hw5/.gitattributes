@@ -1,0 +1,4 @@
+*.sh text eol=lf
+*.py text eol=lf
+hw5_pkg/scripts/initial_pose_relay text eol=lf
+hw5_pkg/scripts/arena_control text eol=lf

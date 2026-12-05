@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>hw5_pkg</name>
+  <version>0.1.0</version>
+  <description>HW5 pure pursuit, PID, and MPC on the Mote arena.</description>
+  <author>Dyllan Hofflich</author>
+  <author>Ananya Jajodia</author>
+  <maintainer email="drh253@cornell.edu">Cornell ECE M.Eng, and CS4750 Teaching Staff</maintainer>
+  <license>Educational Use Only</license>
+  <buildtool_depend>catkin</buildtool_depend>
+  <depend>rospy</depend>
+  <depend>geometry_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>std_srvs</depend>
+  <depend>tf</depend>
+  <depend>planning</depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-scipy</exec_depend>
+  <exec_depend>mote_base</exec_depend>
+  <exec_depend>mote_navigation</exec_depend>
+  <exec_depend>mote_viz</exec_depend>
+  <exec_depend>map_server</exec_depend>
+  <exec_depend>amcl</exec_depend>
+  <exec_depend>hw3_pkg</exec_depend>
+  <test_depend>rostest</test_depend>
+  <test_depend>rosunit</test_depend>
+  <test_depend>python3-nose</test_depend>
+</package>

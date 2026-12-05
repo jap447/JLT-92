@@ -1,0 +1,4 @@
+<launch>
+  <node pkg="hw5_pkg" type="initial_pose_relay" name="initial_pose_relay"/>
+  <test pkg="hw5_pkg" type="initial_pose_relay_test.py" test-name="initial_pose_relay_test" time-limit="25"/>
+</launch>

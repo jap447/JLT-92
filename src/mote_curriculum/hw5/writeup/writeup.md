@@ -1,0 +1,55 @@
+# HW5 control writeup
+
+Names / NetIDs:
+
+For each trial, link a public or unlisted YouTube video showing the physical robot and the Foxglove view with the reference and actual paths visible.
+
+## Q1.3: Pure pursuit
+
+RRT path video:
+
+### Near-goal oscillation (5 points)
+
+Why does the robot oscillate when it is close to the goal?
+
+## Q2.4: PID
+
+Wave video:
+
+Left-turn video:
+
+### PID error graphs
+
+Embed screenshots of the Foxglove tracking-error and cross-track-error graphs for each final trial. Show the full trial with readable time axes and graph labels.
+
+Wave trial error-graph screenshots:
+
+<!-- Embed your wave trial screenshots here. -->
+
+Left-turn trial error-graph screenshots:
+
+<!-- Embed your left-turn trial screenshots here. -->
+
+### PID gains and tuning
+
+| Final gains used on both paths | Value |
+| --- | --- |
+| kp | |
+| ki | |
+| kd | |
+
+Explain how you tuned these gains for both paths.
+
+## Q3.5: MPC
+
+Arena line and obstacle detour video:
+
+Justify your final settings. What tradeoffs did you observe when varying the prediction horizon and sample count? How do the supplied cost weights balance target attraction against collision penalties?
+
+## AI usage
+
+Did your group use generative AI? If yes, paste the prompts you used, describe how you used the responses, and explain how you checked your work. If no, write “We did not use generative AI.”
+
+## Feedback
+
+Record time spent and feedback.
