@@ -10,7 +10,7 @@ RRT path video: [![Q3.5 MPC arena trial](https://img.youtube.com/vi/ANFkdzdi4qI/
 
 ### Near-goal oscillation (5 points)
 
-Why does the robot oscillate when it is close to the goal?
+Why does the robot oscillate when it is close to the goal? 
 
 ## Q2.4: PID
 
@@ -34,11 +34,15 @@ Left-turn trial error-graph screenshots:
 
 | Final gains used on both paths | Value |
 | --- | --- |
-| kp | |
-| ki | |
-| kd | |
+| kp | 5 |
+| ki | 3 |
+| kd | 8 |
 
 Explain how you tuned these gains for both paths.
+
+We used gains of 5 for proportional, 3 for integral, and 8 for derivate.
+
+For the PID tuning we initially applied a Ziegler-Nichols method where we only used proportional gain and then used the response to gauge a rough idea of the right magnitudes and relative magnitudes. Then based on the response, we iterated. For instance if we noticed a constant overshoot, we increased integral gain. For oscillating, we increased our derivate gain. 
 
 ## Q3.5: MPC
 
