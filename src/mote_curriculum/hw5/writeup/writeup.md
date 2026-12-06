@@ -54,6 +54,8 @@ Arena line and obstacle detour video:
 
 Justify your final settings. What tradeoffs did you observe when varying the prediction horizon and sample count? How do the supplied cost weights balance target attraction against collision penalties?
 
+In the final settings we saw sufficient realtime functionality and foresight, i.e. no collisions with obstacles, smooth braking, a fairly good path, etc. This happened to be the default values used after iteration and determining those were adaquately successful. With a shorter prediction horizon, the robot would act choppy and too late to obstacles and get stuck in local minima of the cost function. With longer prediction horizon, it was generally smoother and better at avoiding obstacles but this causes higher computer loads. In terms of sample count, if this is too low then sometimes the robot might not find a good path nearby obstacles (which is why on the quiz higher sample is good for high density obstacles) but higher sample count causes higher compute times. Collision is weighted much higher which means collision events are a much larger deterant and the robot will avoid collisions at all costs. This makes sense from a safety perspective because a robot can correct its path but if it runs into a wall or godforbid a person, it could cause damage to itself or others in a real-world application. 
+
 ## AI usage
 
 Did your group use generative AI? If yes, paste the prompts you used, describe how you used the responses, and explain how you checked your work. If no, write “We did not use generative AI.”

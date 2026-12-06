@@ -10,9 +10,9 @@ footprint_radius: 0.1225
 
 ################### Change These Params ######################
 # suggested 2 for PID and pure pursuit but for MPC suggested max_angular_speed is 3
-max_angular_speed: 2
+max_angular_speed: 3
 # suggested 1.57 for PID but for MPC suggested max steering angle is 0.9
-max_steering_angle: 1.57
+max_steering_angle: 0.9
 ###################$$$$$$$$$$$$$$$$$$$$$######################
 
 localization_timeout: 5.0
