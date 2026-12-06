@@ -95,8 +95,12 @@ class ModelPredictiveController(BaseController):
         rollouts[:, 0, :] = pose  # all K rollouts start at current state
 
         # QUESTION 3.2 BEGINS
-        # TODO: Implement this part of the controller.
-        raise NotImplementedError
+        for i in range(self.T - 1):
+            current_poses = rollouts[:, i, :]
+            actions = controls[:, i, :]
+            changes = self.motion_model.compute_changes(current_poses, actions, dt)
+            rollouts[:, i + 1, :] = current_poses + changes
+
         # QUESTION 3.2 ENDS
         return rollouts
 
