@@ -123,8 +123,10 @@ class ModelPredictiveController(BaseController):
         # coordinate of the final rollout state, and the x- and y- coordinate of
         # the reference state
         # QUESTION 3.3 BEGINS
-        # TODO: Implement this part of the controller.
-        raise NotImplementedError
+        final_xy = rollouts[:, -1, :2]
+        ref_xy = reference_xyt[:2]
+        return self.error_w * np.linalg.norm(final_xy - ref_xy, axis=1)
+
         # QUESTION 3.3 ENDS
 
     def compute_collision_cost(self, rollouts, _):
@@ -151,8 +153,7 @@ class ModelPredictiveController(BaseController):
         rollout_collisions = collisions.reshape((self.K, self.T))
 
         # QUESTION 3.3 BEGINS
-        # TODO: Implement this part of the controller.
-        raise NotImplementedError
+        return self.collision_w * np.sum(rollout_collisions, axis=1)
         # QUESTION 3.3 ENDS
 
     def compute_rollout_cost(self, rollouts, reference_xyt):
