@@ -59,8 +59,9 @@ class ModelPredictiveController(BaseController):
         controls[:, :, 0] = 0  # to be pulled from the reference path later
 
         # QUESTION 3.1 BEGINS
-        # TODO: Implement this part of the controller.
-        raise NotImplementedError
+        steering_angles = np.linspace(self.min_alpha, self.max_alpha, self.K)
+        for k in range(self.K):
+            controls[k, :, 1] = steering_angles[k]
         # QUESTION 3.1 ENDS
         return controls
 
