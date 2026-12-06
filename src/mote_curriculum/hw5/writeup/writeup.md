@@ -51,6 +51,7 @@ Justify your final settings. What tradeoffs did you observe when varying the pre
 Did your group use generative AI? If yes, paste the prompts you used, describe how you used the responses, and explain how you checked your work. If no, write “We did not use generative AI.”
 
 * Used AI (GPT6) to vectorize my answer for Q2.1: "Can you help me vectorize the following function: for i in range(len(path_xytv)): distance = np.linalg.norm(path_xytv[i,:2] - pose[:2]); if distance >= distance_lookahead:; return i"
+* Used AI (Opus 5.5) to optimize Q3.3: " `for i in range(len(rollouts)):` this is how i started my for loop is this correct?" which said that it was correct but that it would be better to use a vectorized approach. That is what we ended up using.
 
 ## Feedback
 
