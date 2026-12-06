@@ -1,12 +1,12 @@
 # HW5 control writeup
 
-Names / NetIDs:
+Names / NetIDs: Terrence Pierce (tcp65), Juan Palaez (jap447), Stefanie Rivera-Osorio (sar344)
 
 For each trial, link a public or unlisted YouTube video showing the physical robot and the Foxglove view with the reference and actual paths visible.
 
 ## Q1.3: Pure pursuit
 
-RRT path video:
+RRT path video: [![Q3.5 MPC arena trial](https://img.youtube.com/vi/ANFkdzdi4qI/0.jpg)](https://youtu.be/ANFkdzdi4qI)
 
 ### Near-goal oscillation (5 points)
 
@@ -14,9 +14,9 @@ Why does the robot oscillate when it is close to the goal?
 
 ## Q2.4: PID
 
-Wave video:
+Wave video: [![Q2.4 PID wave trial](https://img.youtube.com/vi/20StAE1QFk8/0.jpg)](https://youtu.be/20StAE1QFk8)
 
-Left-turn video:
+Left-turn video: [![Q2.4 PID left-turn trial](https://img.youtube.com/vi/kzuyD2rN4Ag/0.jpg)](https://youtu.be/kzuyD2rN4Ag)
 
 ### PID error graphs
 
