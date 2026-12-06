@@ -200,12 +200,10 @@ class ModelPredictiveController(BaseController):
         # 2. costs: score the rollouts against the reference with self.compute_rollout_cost
         #    (or add self.compute_distance_cost and self.compute_collision_cost yourself).
         # QUESTION 3.4 BEGINS
-        # TODO: Implement this part of the controller.
-        rollouts = np.zeros((self.K, self.T, 3))
+        rollouts = self.get_rollout(pose, self.sampled_controls)
         # QUESTION 3.4 ENDS
         # QUESTION 3.4 BEGINS
-        # TODO: Implement this part of the controller.
-        costs = np.zeros(self.K)
+        costs = self.compute_rollout_cost(rollouts, reference_xytv[:3])
         # QUESTION 3.4 ENDS
 
         # Set the controller's rollouts and costs (for visualization purposes).
@@ -216,8 +214,8 @@ class ModelPredictiveController(BaseController):
         # 3. Return the first [v, alpha] of the minimum-cost sequence.
         # Hint: Note that the reference velocity has already been stored in self.sampled_controls.
         # QUESTION 3.4 BEGINS
-        # TODO: Implement this part of the controller.
-        raise NotImplementedError
+        best = np.argmin(costs)
+        return self.sampled_controls[best, 0, :]
         # QUESTION 3.4 ENDS
 
     def reset_params(self, **kwargs):
