@@ -44,5 +44,19 @@ class PlannerROSWithControl:
         # QUESTION 1.2 BEGINS
         # Send a map-frame nav_msgs/Path and speed to the controller.
         # Hint: you will need to get `speed` (which is a ros parameter)
-        raise NotImplementedError("Complete Q1.2")
+        
+        message = Path()
+        message.header = Header()
+        message.header.frame_id = 'map'
+        message.header.stamp = rospy.Time.now()
+        
+        for state in path_states:
+            pose = PoseStamped()
+            pose.header = message.header
+            pose.pose = utils.particle_to_pose(state)
+            message.poses.append(pose)
+
+        speed = rospy.get_param('~speed')
+        
+        return self.controller(message, speed)
         # QUESTION 1.2 ENDS
