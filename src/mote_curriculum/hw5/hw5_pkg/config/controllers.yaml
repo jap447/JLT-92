@@ -22,12 +22,12 @@ mpc_line_origin: [-2.495699255355038, 0.4164153409894471, 0.8373029289368454]
 # Choose PID gains and MPC K/T before trials.
 # MPC requires integer K >= 2 and T >= 2 before starting.
 pid:
-  kp: 0
-  ki: 0
-  kd: 0
+  kp: 5
+  ki: 3
+  kd: 8
 mpc:
-  K: 0
-  T: 0
+  K: 11
+  T: 21
   # Supplied cost weights; keep these values for the assignment.
   error_w: 1.0
   collision_w: 10000.0
