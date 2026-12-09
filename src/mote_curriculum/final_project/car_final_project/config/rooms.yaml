@@ -1,0 +1,6 @@
+# Map coordinates in meters. Confirm these proposed centers in the arena.
+rooms:
+  A: [-1.84, -0.13]
+  B: [-3.08, 0.83]
+  C: [-1.05, 2.07]
+  O: [-0.971, 0.346]

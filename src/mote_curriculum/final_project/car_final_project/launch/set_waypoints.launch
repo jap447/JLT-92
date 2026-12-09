@@ -1,0 +1,12 @@
+<launch>
+  <arg name="sequence_file" default="$(find car_final_project)/scripts/sequence.json"/>
+  <arg name="footprint_radius" default="" doc="Optional radius in meters; otherwise use config/controllers.yaml"/>
+  <arg name="map_file" default="$(find hw5_pkg)/maps/cathy.yaml"/>
+  <node pkg="map_server" type="map_server" name="map_server" args="&quot;$(arg map_file)&quot;"/>
+  <include file="$(find mote_viz)/launch/viz.launch"/>
+  <node pkg="car_final_project" type="record_waypoints" name="record_waypoints" output="screen">
+    <rosparam command="load" file="$(find car_final_project)/config/controllers.yaml"/>
+    <param if="$(eval arg('footprint_radius') != '')" name="footprint_radius" type="double" value="$(arg footprint_radius)"/>
+    <param name="sequence_file" value="$(arg sequence_file)"/>
+  </node>
+</launch>

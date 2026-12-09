@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.0.2)
+project(car_final_project)
+find_package(catkin REQUIRED)
+catkin_python_setup()
+catkin_package()
+catkin_install_python(PROGRAMS scripts/planner scripts/project_pf scripts/record_waypoints DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION})
+install(DIRECTORY launch config submission DESTINATION ${CATKIN_PACKAGE_SHARE_DESTINATION})
+install(FILES scripts/sequence.json DESTINATION ${CATKIN_PACKAGE_SHARE_DESTINATION}/scripts)

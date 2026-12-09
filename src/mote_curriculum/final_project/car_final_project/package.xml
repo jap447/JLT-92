@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>car_final_project</name>
+  <version>2.0.0</version>
+  <description>CS4750 Final Project</description>
+
+  <author>Dyllan Hofflich</author>
+  <author>Ananya Jajodia</author>
+
+  <maintainer email="drh253@cornell.edu">ECE M.ENG.</maintainer>
+
+  <license>Educational Use Only</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+  <exec_depend>rospy</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>std_srvs</exec_depend>
+  <exec_depend>tf</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>hw3_pkg</exec_depend>
+  <exec_depend>hw5_pkg</exec_depend>
+  <exec_depend>planning</exec_depend>
+  <exec_depend>map_server</exec_depend>
+  <exec_depend>mote_base</exec_depend>
+  <exec_depend>mote_navigation</exec_depend>
+  <exec_depend>mote_viz</exec_depend>
+  <test_depend>rostest</test_depend>
+  <test_depend>rosunit</test_depend>
+</package>

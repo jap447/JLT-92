@@ -1,0 +1,28 @@
+# RECOMMENDED TURNABLE PARAMETERS
+speed: 0.2
+footprint_radius: 0.1225        # clearance from walls done by path planning 
+lookahead: 0.05
+
+pid:
+  kp: 0.0
+  ki: 0.0
+  kd: 0.0
+
+# MPC requires integer K >= 2 and T >= 2 before starting.
+mpc:
+  K: 2
+  T: 2
+  # Supplied cost weights
+  error_w: 1.0
+  collision_w: 10000.0
+
+extrapolation_distance: 0.0  # Pure pursuit: final steering target beyond the waypoint (m); 0 disables
+slowdown_distance: 0.0         # Pure pursuit: meters of path remaining before slowing down; 0 disables
+min_approach_speed: 0.05       # Pure pursuit: forward speed floor, m/s, before command limits
+
+max_angular_speed: 2          # suggested 2 for PID and pure pursuit but for MPC suggested max_angular_speed is 3
+max_steering_angle: 1.57      # suggested 1.57 for PID but for MPC suggested max steering angle is 0.9
+
+# Not recommended to tune (but allowed)
+car_length: 0.25              # A* and MPC: Smaller will cause sharper turns, larger value makes it turn more gently
+waypoint_tolerance: 0.12       # distance from waypoint to count as there, meters (0.12 highly recommended)

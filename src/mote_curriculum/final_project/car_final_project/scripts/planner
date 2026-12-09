@@ -1,0 +1,216 @@
+#!/usr/bin/env python3
+import json
+import threading
+import time
+from pathlib import Path
+import numpy as np
+import rospy
+import tf
+from std_srvs.srv import TriggerResponse
+from hw5_pkg.arena_node import ArenaNode
+from hw5_pkg.map_geometry import yaw
+from car_final_project.poses import particle_to_pose
+from car_final_project.planner_ros import PlannerROSWithControl
+from car_final_project.security_bot import SecurityBot
+
+
+class ControllerStartError(RuntimeError):
+    pass
+
+
+class RescueMission(ArenaNode):
+    def __init__(self):
+        self.cancelled = threading.Event()
+        self.run_lock = threading.Lock()
+        self.waiting_for_localization = False
+        self.planner = PlannerROSWithControl(self.follow_path)
+        self.method = rospy.get_param('~planner')
+        super().__init__()
+
+    def reached_endpoint(self, pose):
+        self.security.current_car_pose = particle_to_pose(pose)
+        return self.security.is_goal_reached
+
+    def pursuit_speed(self, pose):
+        if self.slowdown_distance == 0:
+            return self.speed
+        tail = self.path[self.cursor:, :2]
+        distance = np.linalg.norm(pose[:2] - tail[0]) + np.linalg.norm(np.diff(tail, axis=0), axis=1).sum()
+        floor = min(self.min_approach_speed, self.speed)
+        return floor + (self.speed - floor) * min(distance / self.slowdown_distance, 1.0)
+
+    def on_initial(self, msg):
+        with self.lock:
+            if not self.waiting_for_localization:
+                self.cancelled.set()
+            self.halt()
+            self.path = None
+            self.initial_stamp = rospy.Time(0)
+            if msg.header.frame_id != 'map':
+                rospy.logwarn('Set the initial pose in map')
+                return
+            self.initial_stamp = msg.header.stamp or rospy.Time.now()
+            rospy.loginfo('Initial pose received. Verify localization and call /security_bot/start.')
+
+    def on_map(self, msg):
+        with self.lock:
+            if not self.waiting_for_localization:
+                self.cancelled.set()
+            super().on_map(msg)
+
+    def on_goal(self, msg):
+        pass  # Mission waypoints come from the recorded sequence.
+
+    def stop(self, req):
+        with self.lock:
+            self.cancelled.set()
+            return super().stop(req)
+
+    def check_running(self):
+        if self.cancelled.is_set() or rospy.is_shutdown():
+            raise ValueError('Mission stopped')
+
+    def wait_for_localization(self):
+        deadline = time.monotonic() + 10.0
+        while True:
+            with self.lock:
+                self.check_running()
+                if self.initial_stamp == rospy.Time(0):
+                    reason = 'waiting for a map-frame initial pose on /initialpose'
+                elif self.amcl_stamp < self.initial_stamp:
+                    reason = f'waiting for a {self.localization} update after the initial pose'
+                elif self.map is None or self.free is None:
+                    reason = 'waiting for the occupancy map'
+                else:
+                    try:
+                        self.tf.lookupTransform('map', 'base_link', rospy.Time(0))
+                    except (tf.LookupException, tf.ConnectivityException, tf.ExtrapolationException) as exc:
+                        reason = f'waiting for map to base_link TF: {exc}'
+                    else:
+                        self.waiting_for_localization = False
+                        return
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise ValueError(f'Try reloading Foxglove. Mission startup timed out after 10 seconds: {reason}.')
+
+            self.cancelled.wait(min(0.05, remaining))
+
+    def follow_path(self, path, desired_speed):
+        # The student packages the path and requested speed. HW5 enforces the course speed cap.
+        poses = np.array([[p.pose.position.x, p.pose.position.y, yaw(p.pose.orientation)]
+                          for p in path.poses])
+        with self.lock:
+            self.check_running()
+            if not np.isfinite(desired_speed) or desired_speed <= 0:
+                raise ValueError('Invalid requested speed')
+            self.speed = min(self.speed_cap, float(desired_speed))
+            if len(poses) < 2 or not np.isfinite(poses).all():
+                raise ValueError('Invalid waypoint path')
+            # HW5 training previews have a 0.3 m minimum. Patrol legs may be shorter.
+            self.path, self.cursor = poses, 0
+            self.reference_pub.publish(path)
+            result = super().start(None)
+            if not result.success:
+                raise ControllerStartError(result.message)
+            return result
+
+    def wait_for_tracking_pose(self):
+        deadline = time.monotonic() + 10.0
+        while True:
+            with self.lock:
+                self.check_running()
+                try:
+                    return self.pose()
+                except tf.Exception as exc:
+                    self.halt()
+                    remaining = deadline - time.monotonic()
+                    if remaining <= 0:
+                        raise ValueError(f'Map to base_link TF unavailable for 10 seconds: {exc}') from exc
+                    rospy.logwarn_throttle(2.0, 'Mission paused while map to base_link TF recovers')
+            self.cancelled.wait(min(remaining, 0.05))
+
+    def start(self, req):
+        with self.lock:
+            if not self.run_lock.acquire(False):
+                return TriggerResponse(False, 'Mission already running')
+            self.cancelled.clear()
+            self.waiting_for_localization = True
+        try:
+            with self.lock:
+                self.halt()
+            self.speed_cap = float(rospy.get_param('~speed'))
+            if self.kind == 'pure_pursuit':
+                self.slowdown_distance = float(rospy.get_param('~slowdown_distance', 0.0))
+                self.min_approach_speed = float(rospy.get_param('~min_approach_speed', 0.05))
+                if not np.isfinite(self.slowdown_distance) or self.slowdown_distance < 0:
+                    raise ValueError('slowdown_distance must be finite and nonnegative')
+                if not np.isfinite(self.min_approach_speed) or self.min_approach_speed <= 0:
+                    raise ValueError('min_approach_speed must be finite and positive')
+            security = SecurityBot()
+            self.security = security
+            self.endpoint_tolerance = security.waypoint_tolerance
+            goals = np.asarray(json.loads(Path(rospy.get_param('~sequence_file')).read_text())['sequence'], dtype=float)
+            if goals.ndim != 2 or goals.shape[1] != 2 or not len(goals) or not np.isfinite(goals).all():
+                raise ValueError('Record a nonempty sequence of [x,y] waypoints first')
+            self.wait_for_localization()
+            begun = time.monotonic()
+            rate = rospy.Rate(self.frequency, reset=True)
+            max_replans = 2
+            leg_started = begun
+            for index, goal in enumerate(goals, start=1):
+                # Pose is the existing student interface. The waypoint only specifies XY.
+                security.current_goal = particle_to_pose((*goal, 0.0))
+                attempts = 0
+                while True:
+                    state = self.wait_for_tracking_pose()
+                    with self.lock:
+                        self.check_running()
+                        security.current_car_pose = particle_to_pose(state)
+                        security.room_check(state[:2])
+                        if security.is_goal_reached:
+                            self.halt()
+                            reached = time.monotonic()
+                            rospy.loginfo('Reached waypoint %d/%d (%.3f, %.3f) in %.2f s (mission %.2f s)',
+                                          index, len(goals), goal[0], goal[1],
+                                          reached - leg_started, reached - begun)
+                            leg_started = reached
+                            break
+                        needs_plan = not self.active
+                        if needs_plan:
+                            if attempts > max_replans:
+                                raise ValueError(f'Controller failed to reach {goal} after {attempts} attempts')
+                            if self.map is None or self.free is None:
+                                raise ValueError('Waiting for the Cathy map')
+                            free, info = self.free, self.map.info
+                    if needs_plan:
+                        if attempts:
+                            rospy.logwarn('Replanning to %s from %s (retry %d/%d)',
+                                          goal, state[:2], attempts, max_replans)
+                        attempts += 1
+                        states = self.planner.plan(state[:2], goal, free, info, self.method)
+                        try:
+                            self.planner.send_path(states)
+                        except ControllerStartError as error:
+                            rospy.logwarn('Controller could not start the leg: %s', error)
+                    rate.sleep()
+            elapsed = time.monotonic()-begun
+            alive = security.finish(state[:2], elapsed)
+            report = (f'Room visit order: {security.room_check_order}\nTime taken: {elapsed:.2f}\n'
+                      f"Cathy's life: {security.life}\nEfficiency: {security.life/elapsed:.3f}\nIs Cathy alive?: {alive}\n"
+                      f"Medicine: {security.medicine}\nDoctor Time:{security.doctor_time}\n")
+            Path(rospy.get_param('~output_file')).write_text(report)
+            return TriggerResponse(True, report)
+        except Exception as error:
+            rospy.logerr('Mission stopped: %s', error)
+            return TriggerResponse(False, str(error))
+        finally:
+            with self.lock:
+                self.waiting_for_localization = False
+                self.halt()
+            self.run_lock.release()
+
+
+if __name__ == '__main__':
+    rospy.init_node('security_bot')
+    RescueMission()
+    rospy.spin()

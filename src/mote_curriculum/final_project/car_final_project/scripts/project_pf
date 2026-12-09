@@ -1,0 +1,21 @@
+#!/usr/bin/env python3
+import rospy
+from functools import partial
+from hw3_pkg.pf_node import pf_node
+
+
+class ProjectFilter(pf_node):
+    def get_initial_distribution(self):
+        self.init_xy_std = rospy.get_param('~init_xy_std', 0.75)
+        self.init_yaw_std = rospy.get_param('~init_yaw_std', 1.0)
+        pf = super().get_initial_distribution()
+        pf.predict = partial(pf.predict, alpha=rospy.get_param('~alpha'),
+                             trans_jitter=rospy.get_param('~trans_jitter'),
+                             rot_jitter=rospy.get_param('~rot_jitter'))
+        return pf
+
+
+if __name__ == '__main__':
+    rospy.init_node('particle_filter')
+    ProjectFilter()
+    rospy.spin()

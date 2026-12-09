@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+import json
+import os
+from pathlib import Path
+import threading
+import math
+import numpy as np
+import rospy
+from geometry_msgs.msg import PointStamped
+from nav_msgs.msg import OccupancyGrid
+from hw5_pkg.map_geometry import free_centers
+
+
+class Recorder:
+    def __init__(self):
+        self.path = Path(rospy.get_param('~sequence_file'))
+        self.points = []
+        self.lock = threading.Lock()
+        self.radius = float(rospy.get_param('~footprint_radius'))
+        if not math.isfinite(self.radius) or self.radius <= 0:
+            raise ValueError('footprint_radius must be finite and positive')
+        self.planning_map_pub = rospy.Publisher('/security_bot/planning_map', OccupancyGrid,
+                                                queue_size=1, latch=True)
+        self.map_subscription = rospy.Subscriber('/map', OccupancyGrid, self.publish_planning_map)
+        self.subscription = rospy.Subscriber('/clicked_point', PointStamped, self.record)
+
+    def publish_planning_map(self, msg):
+        grid = np.asarray(msg.data).reshape(msg.info.height, msg.info.width)
+        free = free_centers(grid, msg.info.resolution, self.radius)
+        planning_map = OccupancyGrid(header=msg.header, info=msg.info,
+                                     data=np.where(free, 0, 100).ravel().tolist())
+        self.planning_map_pub.publish(planning_map)
+
+    def record(self, msg):
+        if msg.header.frame_id != 'map':
+            rospy.logwarn('Select map as the Foxglove fixed frame')
+            return
+        point = [msg.point.x, msg.point.y]
+        if not all(map(math.isfinite, point)):
+            rospy.logwarn('Invalid waypoint')
+            return
+        with self.lock:
+            points = self.points + [point]
+            temp = self.path.with_suffix('.tmp')
+            temp.write_text(json.dumps({'sequence': points}, indent=2))
+            os.replace(temp, self.path)
+            self.points = points
+            rospy.loginfo('Saved waypoint %d to %s', len(points), self.path)
+
+
+if __name__ == '__main__':
+    rospy.init_node('record_waypoints')
+    Recorder()
+    rospy.spin()
