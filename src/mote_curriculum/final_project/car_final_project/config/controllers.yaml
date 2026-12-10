@@ -1,11 +1,11 @@
 # RECOMMENDED TURNABLE PARAMETERS
-speed: 0.1
+speed: 0.16
 footprint_radius: 0.1225        # clearance from walls done by path planning 
 lookahead: 0.05
 
 pid:
   kp: 5.0
-  ki: 3.0
+  ki: 2.0
   kd: 8.0
 
 # MPC requires integer K >= 2 and T >= 2 before starting.
