@@ -4,8 +4,8 @@ footprint_radius: 0.15        # clearance from walls done by path planning
 lookahead: 0.05
 
 pid:
-  kp: 4.8
-  ki: 2.2
+  kp: 4.6
+  ki: 2.1
   kd: 8.0
 
 # MPC requires integer K >= 2 and T >= 2 before starting.
