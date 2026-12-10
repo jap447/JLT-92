@@ -1,11 +1,11 @@
 # RECOMMENDED TURNABLE PARAMETERS
-speed: 0.4
-footprint_radius: 0.14        # clearance from walls done by path planning 
+speed: 0.35
+footprint_radius: 0.15        # clearance from walls done by path planning 
 lookahead: 0.05
 
 pid:
-  kp: 5.0
-  ki: 2.0
+  kp: 4.8
+  ki: 2.2
   kd: 8.0
 
 # MPC requires integer K >= 2 and T >= 2 before starting.
@@ -20,7 +20,7 @@ extrapolation_distance: 0.0  # Pure pursuit: final steering target beyond the wa
 slowdown_distance: 0.0         # Pure pursuit: meters of path remaining before slowing down; 0 disables
 min_approach_speed: 0.05       # Pure pursuit: forward speed floor, m/s, before command limits
 
-max_angular_speed: 2.5          # suggested 2 for PID and pure pursuit but for MPC suggested max_angular_speed is 3
+max_angular_speed: 2          # suggested 2 for PID and pure pursuit but for MPC suggested max_angular_speed is 3
 max_steering_angle: 1.57      # suggested 1.57 for PID but for MPC suggested max steering angle is 0.9
 
 # Not recommended to tune (but allowed)
