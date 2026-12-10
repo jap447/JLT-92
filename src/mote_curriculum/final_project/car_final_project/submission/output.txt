@@ -1,7 +1,7 @@
 Room visit order: ['A', 'B', 'C', 'O']
-Time taken: 44.56
+Time taken: 44.34
 Cathy's life: 150
-Efficiency: 3.366
+Efficiency: 3.383
 Is Cathy alive?: True
 Medicine: 0
 Doctor Time:150
