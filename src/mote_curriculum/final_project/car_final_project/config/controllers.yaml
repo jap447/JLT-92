@@ -6,7 +6,7 @@ lookahead: 0.05
 pid:
   kp: 4.6
   ki: 2.1
-  kd: 8.0
+  kd: 8.2
 
 # MPC requires integer K >= 2 and T >= 2 before starting.
 mpc:
