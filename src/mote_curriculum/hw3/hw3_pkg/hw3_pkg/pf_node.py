@@ -59,6 +59,7 @@ class pf_node:
         self.pose_array_publisher = rospy.Publisher(
             "particlecloud", PoseArray, queue_size=10
         )
+        self.update_stamp_publisher = rospy.Publisher("particle_filter/update_stamp", Time, queue_size=1)
 
         # publish ground_truth
         self.gt_publisher = rospy.Publisher(
@@ -178,6 +179,8 @@ class pf_node:
             if updated and 1.0 / np.sum(self.pf.weights ** 2) < 0.5 * self.pf.n_particles:
                 self.pf.resample()
             self.update_transforms(mean, curr_odom)
+            if updated:
+                self.update_stamp_publisher.publish(Time(data=scan.header.stamp))
             self.publish_gt_scan(mean, scan, model)
             self.publish_cloud()
 

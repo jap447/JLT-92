@@ -354,6 +354,12 @@ class ArenaNode:
                     if not np.isfinite(self.extrapolation_distance) or self.extrapolation_distance < 0:
                         raise ValueError('extrapolation_distance must be finite and nonnegative')
                 elif self.kind == 'pid':
+                    segments = np.diff(self.path[:, :2], axis=0)
+                    distinct = np.flatnonzero(np.linalg.norm(segments, axis=1) > 1e-6)
+                    if not len(distinct):
+                        raise ValueError('PID needs a path segment with a direction')
+                    dx, dy = segments[distinct[0]]
+                    self.pid_start_heading = np.arctan2(dy, dx)
                     self.controller = PIDController(**base,**rospy.get_param('~pid'))
                 elif self.kind == 'mpc':
                     params = rospy.get_param('~mpc')
@@ -436,7 +442,18 @@ class ArenaNode:
                     return
                 # if self.fixed_line is None and np.min(np.linalg.norm(remaining[:40,:2]-pose[:2],axis=1)) > 1.0:
                 #     raise ValueError('Tracking error exceeded one meter')
-                if self.kind == 'pure_pursuit':
+                aligning = self.kind == 'pid' and self.pid_start_heading is not None
+                if aligning:
+                    delta = self.pid_start_heading - pose[2]
+                    heading_error = np.arctan2(np.sin(delta), np.cos(delta))
+                    if abs(heading_error) <= np.deg2rad(20):
+                        self.pid_start_heading = None
+                        aligning = False
+                if aligning:
+                    reference = remaining[0]
+                    velocity = 0.0
+                    omega = np.clip(heading_error, -self.max_angular, self.max_angular)
+                elif self.kind == 'pure_pursuit':
                     reference = remaining[0]
                     c,s = np.cos(pose[2]),np.sin(pose[2])
                     body = (self.pursuit_targets(pose, remaining)-pose[:2]) @ np.array([[c,-s],[s,c]])
