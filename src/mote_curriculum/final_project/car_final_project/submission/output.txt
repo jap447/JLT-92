@@ -1,7 +1,7 @@
-Room visit order: ['B', 'C', 'O']
-Time taken: 58.58
-Cathy's life: 135
-Efficiency: 2.305
+Room visit order: ['A', 'O', 'B', 'C', 'A', 'O', 'C']
+Time taken: 63.56
+Cathy's life: 90
+Efficiency: 1.416
 Is Cathy alive?: False
-Medicine: 0
+Medicine: 100
 Doctor Time:150
