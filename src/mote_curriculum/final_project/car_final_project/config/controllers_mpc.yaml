@@ -1,0 +1,32 @@
+# MPC settings, validated in an offline sim of the Cathy map (5/5 runs, ~58 s for A,B,C,O).
+# Use with:  roslaunch car_final_project start_bot.launch controller:=mpc config:=controllers_mpc
+speed: 0.16
+footprint_radius: 0.1225
+# MPC compares the END of each rollout to the reference point, so the reference must be
+# about as far ahead as one rollout travels: speed * (T-1) * 0.1 s = 0.16 m. With 0.05
+# the best rollouts curl back to the point and the robot circles.
+lookahead: 0.2
+
+pid:              # unused by MPC, kept so the node's PID publisher has values
+  kp: 5.0
+  ki: 2.0
+  kd: 8.0
+
+mpc:
+  K: 11           # steering samples across [-max_steering_angle, max_steering_angle]
+  T: 11           # 1 s horizon; T=21 (2 s) overshot O and wandered toward A
+  error_w: 1.0
+  collision_w: 10000.0
+
+extrapolation_distance: 0.0
+slowdown_distance: 0.0
+min_approach_speed: 0.05
+
+# Rollouts assume omega = v*tan(alpha)/car_length. Keep that achievable:
+# 0.16*tan(0.9)/0.25 = 0.81 rad/s < max_angular_speed. With 1.57 (tan = 1255) the
+# command gets scaled to ~0 forward speed and the robot just spins.
+max_angular_speed: 2
+max_steering_angle: 0.9
+
+car_length: 0.25
+waypoint_tolerance: 0.12
